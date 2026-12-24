@@ -1,0 +1,8 @@
+{
+  "devkita64": "r29.2-1",
+  "libnx": "146c3d1446d35546943c7b6cfcd479bc1f5e9b67",
+  "mesa_switch": "d4a00ea0ab3f59afb967cc5d779e4263d237bd77",
+  "lsfg_vk": "8b0da2661c6f3473a7fccc8ba643880050e71642",
+  "libusbhsfs": "625269b7725a6e2a3f2724e8d45b602c1b20ead5",
+  "rust": "nightly-2026-09-08"
+}

@@ -1,0 +1,4 @@
+sync=horizon
+frame-limit=30
+verbose=0
+profile=0

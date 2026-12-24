@@ -1,0 +1,62 @@
+diff --git a/src/dxvk/dxvk_memory.cpp b/src/dxvk/dxvk_memory.cpp
+index fc18044..2c47cfd 100644
+--- a/src/dxvk/dxvk_memory.cpp
++++ b/src/dxvk/dxvk_memory.cpp
+@@ -1991,6 +1991,15 @@ namespace dxvk {
+     while (MinAllocationsPerHeap * size > type.heap->properties.size)
+       size /= 2u;
+ 
++    // y4chunk64: on Switch device memory is real RAM, so cap chunks at 64 MiB
++    // to keep less committed-but-unused memory away from the game.
++    size = std::min(size, VkDeviceSize(64ull << 20));
++
++    // y4map16: host-visible (mapped) pool cannot be defragmented and in Yakuza 4
++    // only holds 4-30 MiB, so a 64 MiB chunk wastes about 50 MiB. Use 16 MiB.
++    if (mappable)
++      size = std::min(size, VkDeviceSize(16ull << 20));
++
+     // Always use at least the minimum chunk size
+     return std::max(size, DxvkMemoryPool::MinChunkSize);
+   }
+@@ -2754,6 +2763,41 @@ namespace dxvk {
+     // Re-query current memory budgets
+     updateMemoryHeapBudgets();
+ 
++    { // y4chunk64: memory report every 10 s
++      static high_resolution_clock::time_point y4next;
++      if (currentTime >= y4next) {
++        y4next = currentTime + std::chrono::seconds(10);
++        {
++          std::stringstream str;
++          str << "[Y4DXMEM] y4map16";
++          for (uint32_t i = 0; i < m_memHeapCount; i++) {
++            DxvkMemoryStats st = getMemoryStats(i);
++            str << " heap" << i << " alloc_mb=" << (st.memoryAllocated >> 20) << " used_mb=" << (st.memoryUsed >> 20);
++          }
++          // y4map16: split by pool, read-only (device pool movable, mapped pool not)
++          VkDeviceSize devAlloc = 0u, devPages = 0u, mapAlloc = 0u, mapPages = 0u, mapChunks = 0u;
++          for (uint32_t t = 0; t < m_memTypeCount; t++) {
++            const DxvkMemoryPool* pools[2] = { &m_memTypes[t].devicePool, &m_memTypes[t].mappedPool };
++            for (uint32_t p = 0; p < 2u; p++) {
++              for (uint32_t c = 0; c < pools[p]->chunks.size(); c++) {
++                if (!pools[p]->chunks[c].memory.memory)
++                  continue;
++                (p ? mapAlloc : devAlloc) += pools[p]->chunks[c].memory.size;
++                (p ? mapPages : devPages) += pools[p]->pageAllocator.pagesUsed(c);
++                if (p) mapChunks += 1u;
++              }
++            }
++          }
++          str << " dev_alloc_mb=" << (devAlloc >> 20)
++              << " dev_used_mb=" << ((devPages * DxvkPageAllocator::PageSize) >> 20)
++              << " map_alloc_mb=" << (mapAlloc >> 20)
++              << " map_used_mb=" << ((mapPages * DxvkPageAllocator::PageSize) >> 20)
++              << " map_chunks=" << mapChunks;
++          Logger::warn(str.str());
++        }
++      }
++    }
++
+     // Periodically free unused memory chunks and update
+     // memory allocation statistics for the adapter.
+     for (uint32_t i = 0; i < m_memHeapCount; i++)

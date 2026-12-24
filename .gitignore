@@ -1,0 +1,7 @@
+*.nro
+*.zip
+*.usm
+*.sav
+*.dll
+*.log
+__pycache__/
