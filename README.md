@@ -1,18 +1,25 @@
-# Yakuza 4 Remastered on Nintendo Switch (experimental)
+# Yakuza 4 and Yakuza 5 Remastered on Nintendo Switch (experimental)
 
-This is a modified build of [Autorun](https://github.com/autorunhq/autorun), the homebrew app that runs Windows games on the Switch, plus a setup guide for the GOG version of Yakuza 4 Remastered. It translates the PC game while it runs. It is not a native port.
+This is a modified build of [Autorun](https://github.com/autorunhq/autorun), the homebrew app that runs Windows games on the Switch, plus setup guides for the GOG versions of Yakuza 4 Remastered and Yakuza 5 Remastered. It translates the PC game while it runs. It is not a native port.
+
+- **Yakuza 4:** the guide is on this page.
+- **Yakuza 5:** follow [YAKUZA5.md](YAKUZA5.md). It sends you back here for the steps that are the same.
+
+One download works for both games. You can install one of them or both.
 
 **No game files are included.** You need your own copy. This is an unofficial fan project, not affiliated with SEGA, Nintendo, GOG or the Autorun team. Please don't report problems with this build to Autorun.
 
-## What to expect
+## What to expect from Yakuza 4
 
 Tested by one person on **one** console: a Switch 1 (Mariko revision), overclocked, on the charger and in airplane mode, up to the start of Chapter 3. The rest of the game is untested.
 
 **You don't need to buy anything besides the game.**
 
+The numbers in this section were measured with release v0.1. The current release adds one change, for Yakuza 5: it remembers folder contents instead of reading them from the card again. PENDING_YAKUZA4_CHECK
+
 Measured frame rates:
 
-| Scene | This build | Earlier, non-public build |
+| Scene | Release v0.1 | Earlier, non-public build |
 |---|---|---|
 | **Whole 109-minute session** (New Game to the end of Chapter 2) | **28 fps on average**, median 29.8 fps | no comparable session |
 | North Pink Street (the heaviest spot found) | 20 to 26 fps | 19 to 28 fps |
@@ -22,7 +29,7 @@ Measured frame rates:
 
 The game is limited to 30 fps, the recommended setting. The whole-session figures include loading, movies and menus. The other rows are the range of 10-second averages.
 
-The comparison is approximate, because the routes were not the same. The earlier build differs only in `d3d11.dll`: the current one leaves the game a little more free memory. Only the current build is available for download.
+The comparison is approximate, because the routes were not the same. The earlier build differs only in `d3d11.dll`: the one in v0.1 and in the current release leaves the game a little more free memory.
 
 **How much it was tested:**
 
@@ -30,7 +37,7 @@ The comparison is approximate, because the routes were not the same. The earlier
 - One session of 24 minutes, with the beginning of a new game and later saves. No crash, usually about 28 fps. The longest freeze was 7.5 seconds, while loading.
 - One session of 21 minutes, up to the start of Chapter 3. No crash.
 - The earlier, non-public build in the table had one session of about 40 minutes, through the end of Chapter 2 and into Chapter 3, plus shorter runs. No crashes.
-- **Not tested:** this build beyond the start of Chapter 3, and any build after that chapter. The game has not been played through to the end.
+- **Not tested:** v0.1 beyond the start of Chapter 3, and any build after that chapter. The game has not been played through to the end.
 
 - The picture is rendered at 640x360 and scaled up to 1280x720, on mostly low settings.
 - Expect occasional hitches of about 2 to 5 seconds, mostly when changing streets or loading, and sometimes a longer stall (see Known problems).
@@ -49,9 +56,19 @@ The comparison is approximate, because the routes were not the same. The earlier
 
 > **Risks.** Custom firmware can get a console banned from online services. Overclocking adds heat and battery wear. Swap writes a lot to the memory card, which wears it out sooner. Back up your card and saves first. You do this at your own risk.
 
+## Updating from v0.1
+
+1. Close Autorun. Download `yakuza-autorun-y5dir.zip` from **Releases** and unzip it on your computer.
+2. Copy `switch/wine/wine-nx-runtime.nro` from it to `switch/wine` on the memory card and replace the file there. For Yakuza 4, that is all: the other files for it have not changed.
+3. For Yakuza 5, also copy the folder `switch/wine/drive_c/Yakuza5` to the same place on the card.
+
+Don't copy the whole archive over your card, because it can reset Autorun's own settings. Your saves and HOME menu icons stay. To go back, copy `wine-nx-runtime.nro` from the v0.1 archive.
+
 ## 1. Install Autorun
 
-1. Download `yakuza4-autorun-y4room256.zip` from **Releases** and unzip it to the **root** of the memory card. Everything goes into `switch/wine`.
+These steps are for a new installation.
+
+1. Download `yakuza-autorun-y5dir.zip` from **Releases** and unzip it to the **root** of the memory card. Everything goes into `switch/wine`. If you only want one of the games, you can delete the folder of the other one in `switch/wine/drive_c`.
 2. Start Autorun from the Homebrew Menu, opened through a game (hold **R** while starting any game), not through the Album. The Album doesn't give it enough memory.
 3. Let **Quick setup** run. It downloads the Windows files and puts Autorun on the HOME menu. When it asks about a loader, choose **stock** if you overclock with sys-clk.
 4. From now on, start Autorun from its HOME menu icon. The game needs Autorun's own 39-bit forwarder; one made with another tool may not work.
@@ -256,7 +273,7 @@ One reason is that the graphics driver prepares shaders (small programs that dra
 | A story movie stops partway | Delete that movie from the output folder and run the tool again; finished movies are skipped. If it still stops, copy the original of that movie from your backup |
 | Very slow everywhere | Profiler is on, or the overclock isn't active |
 
-The log is `switch/wine/logs/autorun_runtime.log`. Its first line, `[BUILD]`, shows which build is running. Read the log before you post it: it lists file names on your card and network activity.
+The log is `switch/wine/logs/autorun_runtime.log`. Its first line, `[BUILD]`, shows which build is running. For the current release it ends with `y5dir`. Read the log before you post it: it lists file names on your card and network activity.
 
 **Don't update Autorun from inside the app.** That could replace this build with the ordinary one.
 

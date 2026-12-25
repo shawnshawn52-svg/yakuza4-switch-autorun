@@ -20,8 +20,8 @@ LSFG-VK is part of Autorun and is compiled into the runtime. This guide doesn't 
 
 Autorun downloads the ordinary DXVK, VKD3D-Proton (LGPL-2.1-or-later) and Wine's Windows DLLs from its own repository. This project does not redistribute them.
 
-The licence texts are in [licenses/](licenses/) and in `switch/wine/licenses` in the release archive. This is a modified version of Autorun; the changes were made in December 2026 and are in `patches/y4room256-full.diff`.
+The licence texts are in [licenses/](licenses/) and in `switch/wine/licenses` in the release archive. This is a modified version of Autorun; the changes were made in December 2026 and are in `patches/y5dir-full.diff`.
 
 ## Not included, and not to be added
 
-Game files, converted movies, saves, console keys, firmware, and raw logs. Autorun's bundled list of game fixes is also left out, because its repository has no licence file.
+Game files, changed or not, converted movies, saves, console keys, firmware, and raw logs. Autorun's bundled list of game fixes is also left out, because its repository has no licence file.
