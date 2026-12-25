@@ -15,7 +15,7 @@ Tested by one person on **one** console: a Switch 1 (Mariko revision), overclock
 
 **You don't need to buy anything besides the game.**
 
-The numbers in this section were measured with release v0.1. The current release adds one change, for Yakuza 5: it remembers folder contents instead of reading them from the card again. PENDING_YAKUZA4_CHECK
+The table was measured with release v0.1. The current release adds one change, for Yakuza 5: it remembers folder contents instead of reading them from the card again. Yakuza 4 hardly uses this, and in a 28-minute check it ran about the same as before.
 
 Measured frame rates:
 
@@ -33,11 +33,13 @@ The comparison is approximate, because the routes were not the same. The earlier
 
 **How much it was tested:**
 
+- **Current release:** one session of 28 minutes from a save in Chapter 3, with streets, a fight, a chase and indoor places. No crash, usually about 27 fps. The longest freeze was 15.7 seconds, while loading the save. During one stretch of about 3 minutes the picture froze several times, for 2 to 7 seconds.
+- The sessions below were on release v0.1, which has the same settings and `d3d11.dll`.
 - One session of 109 minutes, from New Game to the end of Chapter 2. No crash. There were 14 freezes longer than 2 seconds, all while loading; the longest was 6.1 seconds.
 - One session of 24 minutes, with the beginning of a new game and later saves. No crash, usually about 28 fps. The longest freeze was 7.5 seconds, while loading.
 - One session of 21 minutes, up to the start of Chapter 3. No crash.
 - The earlier, non-public build in the table had one session of about 40 minutes, through the end of Chapter 2 and into Chapter 3, plus shorter runs. No crashes.
-- **Not tested:** v0.1 beyond the start of Chapter 3, and any build after that chapter. The game has not been played through to the end.
+- **Not tested:** any build after Chapter 3. The game has not been played through to the end.
 
 - The picture is rendered at 640x360 and scaled up to 1280x720, on mostly low settings.
 - Expect occasional hitches of about 2 to 5 seconds, mostly when changing streets or loading, and sometimes a longer stall (see Known problems).
@@ -255,7 +257,7 @@ One reason is that the graphics driver prepares shaders (small programs that dra
 - The CRI logo movie at startup doesn't show. This is harmless.
 - Hitches when changing streets and just after loading.
 - Hitches of a few seconds during play, when free memory runs low and data is written to the card.
-- Loading a save or entering a new area can freeze the picture for several seconds, while memory is moved to the card. The longest freeze measured was 7.5 seconds, but longer ones are possible. It recovers by itself, so wait before closing the game.
+- Loading a save or entering a new area can freeze the picture for several seconds, while memory is moved to the card. The longest freeze measured was 15.7 seconds, but longer ones are possible. It recovers by itself, so wait before closing the game.
 - The start of a fight, around the screen with the enemy's name, can be slow or stall for a few seconds, mostly with a new enemy. The longest stall measured there was 5.7 seconds. After that the fight runs normally.
 - Crashes from running out of memory can't be ruled out. Save often.
 - Some blur and jagged edges, because of the low render resolution.
